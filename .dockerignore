@@ -1,0 +1,17 @@
+
+target/
+.git/
+.idea/
+*.iml
+*.log
+.env
+cinebook_backup.sql
+# Environment secrets
+.env.*
+!.env.example
+
+# Database backups
+*.sql
+
+# Test logs
+test-log.txt
