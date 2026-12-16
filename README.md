@@ -65,32 +65,29 @@ The project focuses on backend engineering concepts such as REST API design, JWT
 
 ## 🏗️ Architecture
 
-'
-                 ┌─────────────────────┐
-                 │    React Frontend   │
-                 │   TypeScript + Vite │
-                 └──────────┬──────────┘
-                            │
-                         REST API
-                            │
-                 ┌──────────▼──────────┐
-                 │   Spring Boot API   │
-                 │                     │
-                 │  Spring Security   │
-                 │  JWT Authentication│
-                 │  Business Services │
-                 │  Booking Logic     │
-                 └──────┬────────┬─────┘
-                        │        │
-              ┌─────────▼──┐  ┌──▼─────────┐
-              │   MySQL    │  │   Redis    │
-              │            │  │            │
-              │ Persistent │  │ Temporary  │
-              │ Data       │  │ Seat Locks │
-              └────────────┘  └────────────┘
-`
+```mermaid
+flowchart TD
+    A["React Frontend<br/>TypeScript + Vite"]
 
----
+    A -->|"REST API Requests"| B
+
+    subgraph Backend["Spring Boot Backend"]
+        B["Spring Boot API"]
+        C["Spring Security"]
+        D["JWT Authentication"]
+        E["Business Services"]
+        F["Booking Logic"]
+
+        B --> C
+        B --> D
+        B --> E
+        E --> F
+    end
+
+    E --> G[("MySQL Database<br/>Persistent Data")]
+    F --> H[("Redis<br/>Temporary Seat Locks")]
+```
+
 
 ## 🔒 Seat Booking & Concurrency Handling
 
