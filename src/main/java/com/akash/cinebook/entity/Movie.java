@@ -1,3 +1,4 @@
+
 package com.akash.cinebook.entity;
 
 import jakarta.persistence.*;
@@ -25,7 +26,17 @@ public class Movie {
 
     private LocalDate releaseDate;
 
-    // Getters and Setters
+    @Column(length = 1000)
+    private String posterUrl;
+
+    @Column(length = 1000)
+    private String backdropUrl;
+
+    private Double rating;
+
+    @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean featured = false;
+
     public Long getId() {
         return id;
     }
@@ -82,4 +93,35 @@ public class Movie {
         this.releaseDate = releaseDate;
     }
 
+    public String getPosterUrl() {
+        return posterUrl;
+    }
+
+    public void setPosterUrl(String posterUrl) {
+        this.posterUrl = posterUrl;
+    }
+
+    public String getBackdropUrl() {
+        return backdropUrl;
+    }
+
+    public void setBackdropUrl(String backdropUrl) {
+        this.backdropUrl = backdropUrl;
+    }
+
+    public Double getRating() {
+        return rating;
+    }
+
+    public void setRating(Double rating) {
+        this.rating = rating;
+    }
+
+    public Boolean getFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(Boolean featured) {
+        this.featured = featured;
+    }
 }

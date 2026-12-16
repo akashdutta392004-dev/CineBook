@@ -1,0 +1,608 @@
+
+.management-panel {
+  padding: 28px;
+}
+
+.management-heading,
+.management-toolbar,
+.management-modal-heading,
+.management-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.management-heading h3,
+.management-modal-heading h3 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+
+.management-heading p {
+  color: #9295a5;
+  margin: 0;
+  font-size: 13px;
+}
+
+.management-primary,
+.management-secondary,
+.management-toolbar button,
+.management-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.management-primary {
+  background: #ed6686;
+  color: white;
+  border: 1px solid #ed6686;
+}
+
+.management-primary:hover {
+  background: #d94f72;
+}
+
+.management-primary:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.management-secondary {
+  background: #20212a;
+  color: #ddd;
+  border: 1px solid #363743;
+}
+
+.management-toolbar {
+  margin: 25px 0 18px;
+  border-top: 1px solid #30313a;
+  padding-top: 18px;
+  color: #a4a6b5;
+  font-size: 13px;
+}
+
+.management-toolbar button {
+  background: transparent;
+  border: 1px solid #373844;
+  color: #d6d6df;
+}
+
+.management-error {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border: 1px solid #773b4c;
+  border-radius: 10px;
+  background: #321b25;
+  color: #ff9caf;
+  font-size: 13px;
+}
+
+.management-empty {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #9295a5;
+}
+
+.management-movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.management-movie-card {
+  background: #191a21;
+  border: 1px solid #30313a;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.management-poster {
+  height: 245px;
+  background: #24242d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  position: relative;
+  overflow: hidden;
+}
+
+.management-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.management-featured {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #321e29;
+  color: #ff9bb1;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.management-movie-content {
+  padding: 15px;
+}
+
+.management-movie-content h4,
+.management-show-info h4 {
+  margin: 0 0 7px;
+  color: #f4f4f7;
+  font-size: 16px;
+}
+
+.management-movie-content p,
+.management-show-info p {
+  color: #a1a3b0;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.management-movie-content > span {
+  color: #858897;
+  font-size: 12px;
+}
+
+.management-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.management-actions button {
+  padding: 8px 10px;
+  background: #252630;
+  color: #ddd;
+  border: 1px solid #383945;
+  font-size: 12px;
+}
+
+.management-actions .management-danger {
+  color: #ff9caf;
+}
+
+.management-show-list {
+  display: grid;
+  gap: 12px;
+}
+
+.management-show-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #30313a;
+  background: #191a21;
+}
+
+.management-show-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #39212c;
+  color: #f27c99;
+  flex-shrink: 0;
+}
+
+.management-show-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.management-show-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: #b8b9c5;
+  font-size: 12px;
+}
+
+.management-show-time svg {
+  color: #ed7894;
+}
+
+.management-show-time span {
+  color: #777987;
+}
+
+.management-show-price {
+  display: grid;
+  gap: 7px;
+  text-align: right;
+}
+
+.management-show-price small {
+  color: #838593;
+  font-size: 10px;
+}
+
+.management-show-price strong {
+  color: #ff91a9;
+  font-size: 18px;
+}
+
+.management-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, .78);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.management-modal {
+  width: min(650px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 27px;
+  border: 1px solid #393944;
+  border-radius: 17px;
+  background: #171820;
+  color: #f3f3f7;
+}
+
+.management-modal-heading {
+  margin-bottom: 22px;
+}
+
+.management-modal-heading > button {
+  background: transparent;
+  border: 0;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 23px;
+}
+
+.management-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.management-form-grid label {
+  display: grid;
+  gap: 8px;
+  color: #c6c7d0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.management-form-grid .management-wide {
+  grid-column: 1 / -1;
+}
+
+.management-form-grid input,
+.management-form-grid textarea,
+.management-form-grid select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #22232d;
+  border: 1px solid #3b3c48;
+  color: #f3f3f7;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.management-form-grid input:focus,
+.management-form-grid textarea:focus,
+.management-form-grid select:focus {
+  outline: none;
+  border-color: #ed7894;
+}
+
+.management-form-grid textarea {
+  resize: vertical;
+}
+
+.management-checkbox {
+  display: flex !important;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+}
+
+.management-checkbox input {
+  width: auto;
+  accent-color: #ed6686;
+}
+
+.management-hint {
+  margin: 17px 0;
+  color: #999baa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.management-modal-actions {
+  justify-content: flex-end;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #343540;
+}
+
+@media (max-width: 650px) {
+  .management-panel {
+    padding: 18px;
+  }
+
+  .management-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .management-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .management-form-grid .management-wide {
+    grid-column: auto;
+  }
+
+  .management-show-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .management-show-price {
+    width: 100%;
+    text-align: left;
+  }
+
+  .management-modal {
+    padding: 19px;
+  }
+}
+
+/* Theatre and screen management */
+
+.theatre-management {
+  padding-bottom: 35px;
+}
+
+.theatre-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.theatre-overview > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  background: #191a21;
+  border: 1px solid #30313a;
+  border-radius: 12px;
+  color: #ed7894;
+}
+
+.theatre-overview span {
+  display: grid;
+  gap: 4px;
+  color: #9295a5;
+  font-size: 11px;
+}
+
+.theatre-overview strong {
+  color: #f4f4f7;
+  font-size: 21px;
+}
+
+.theatre-list {
+  display: grid;
+  gap: 20px;
+}
+
+.theatre-card {
+  padding: 21px;
+  border: 1px solid #30313a;
+  border-radius: 14px;
+  background: #191a21;
+}
+
+.theatre-card-heading,
+.theatre-title,
+.theatre-screen-heading,
+.theatre-screen-heading > div {
+  display: flex;
+  align-items: center;
+}
+
+.theatre-card-heading {
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.theatre-title {
+  gap: 13px;
+  min-width: 0;
+}
+
+.theatre-icon,
+.theatre-screen-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #39212c;
+  color: #f27c99;
+  border-radius: 11px;
+}
+
+.theatre-icon {
+  width: 45px;
+  height: 45px;
+}
+
+.theatre-title h4 {
+  margin: 0 0 6px;
+  color: #f4f4f7;
+  font-size: 16px;
+}
+
+.theatre-title p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  color: #999baa;
+  font-size: 12px;
+}
+
+.theatre-title p svg {
+  color: #ed7894;
+  flex-shrink: 0;
+}
+
+.theatre-screen-heading {
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid #30313a;
+}
+
+.theatre-screen-heading > div {
+  gap: 9px;
+  color: #ed7894;
+}
+
+.theatre-screen-heading strong {
+  color: #e7e7ed;
+  font-size: 13px;
+}
+
+.theatre-screen-heading span {
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #292a34;
+  color: #b9bac5;
+  font-size: 11px;
+}
+
+.theatre-no-screens {
+  padding: 25px 10px 10px;
+  color: #858897;
+  font-size: 12px;
+  text-align: center;
+}
+
+.theatre-screen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.theatre-screen-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #343540;
+  border-radius: 11px;
+  background: #20212a;
+  min-width: 0;
+}
+
+.theatre-screen-icon {
+  width: 37px;
+  height: 37px;
+}
+
+.theatre-screen-details {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.theatre-screen-details strong {
+  color: #f0f0f5;
+  font-size: 13px;
+}
+
+.theatre-screen-details span {
+  color: #9295a5;
+  font-size: 11px;
+}
+
+.theatre-screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.theatre-screen-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid #3b3c48;
+  border-radius: 7px;
+  background: #292a34;
+  color: #d8d8e0;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.theatre-screen-actions button:hover,
+.management-actions button:hover {
+  border-color: #ed7894;
+}
+
+.theatre-screen-actions .management-danger {
+  color: #ff9caf;
+}
+
+@media (max-width: 700px) {
+  .theatre-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .theatre-card {
+    padding: 15px;
+  }
+
+  .theatre-card-heading {
+    align-items: flex-start;
+  }
+
+  .theatre-screen-card {
+    flex-wrap: wrap;
+  }
+
+  .theatre-screen-actions {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 48px;
+  }
+}

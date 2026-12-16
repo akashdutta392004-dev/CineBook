@@ -1,0 +1,422 @@
+
+/* =========================================
+   SHOWTIMES SECTION
+========================================= */
+
+.showtimes-section {
+  width: 100%;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.showtimes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.showtimes-heading h3 {
+  margin: 6px 0 0;
+  color: #f7f5fa;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+
+.showtimes-kicker {
+  color: #ed628a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+}
+
+.showtimes-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #c4bdce;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.showtimes-location svg {
+  color: #ed628a;
+}
+
+/* =========================================
+   DATE SELECTOR
+========================================= */
+
+.showtimes-date-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: #e8e3ee;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.showtimes-date-heading svg {
+  color: #ed628a;
+}
+
+.showtimes-date-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.showtimes-date-button {
+  min-width: 0;
+  min-height: 105px;
+  padding: 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.018)
+  );
+  color: #f5f1f8;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.showtimes-date-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(237, 98, 138, 0.55);
+  background: rgba(237, 98, 138, 0.075);
+}
+
+.showtimes-date-button.active {
+  border-color: #e84987;
+  background: linear-gradient(
+    155deg,
+    rgba(232, 73, 135, 0.19),
+    rgba(139, 92, 246, 0.09)
+  );
+  box-shadow:
+    0 0 0 1px rgba(232, 73, 135, 0.12),
+    0 7px 20px rgba(232, 73, 135, 0.08);
+}
+
+.showtimes-date-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.showtimes-date-day {
+  color: #aaa3b5;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.showtimes-date-button strong {
+  color: #f6f3f8;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.showtimes-date-count {
+  color: #938b9f;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.showtimes-date-button.active .showtimes-date-day,
+.showtimes-date-button.active .showtimes-date-count {
+  color: #f3a0bd;
+}
+
+.showtimes-date-button.active strong {
+  color: #ff789f;
+}
+
+/* =========================================
+   THEATRE GROUPS
+========================================= */
+
+.showtimes-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.showtimes-theatre-group {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.012)
+  );
+  transition: border-color 0.2s ease;
+}
+
+.showtimes-theatre-group:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.showtimes-theatre-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.showtimes-theatre-heading h4 {
+  margin: 0 0 5px;
+  color: #f5f2f8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.showtimes-theatre-heading span {
+  color: #9992a5;
+  font-size: 11px;
+}
+
+.showtimes-dot {
+  padding: 0 4px;
+  color: #e85b88;
+}
+
+/* =========================================
+   SHOW CARDS
+========================================= */
+
+.showtimes-theatre-group .showtimes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showtimes-theatre-group .showtime-card {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(13, 12, 21, 0.48);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.showtimes-theatre-group .showtime-card:hover {
+  border-color: rgba(232, 73, 135, 0.4);
+  background: rgba(232, 73, 135, 0.045);
+}
+
+.showtimes-theatre-group .showtime-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.showtime-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f5eff7;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.showtime-time svg {
+  flex-shrink: 0;
+  color: #e85b88;
+}
+
+.showtime-booking {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.showtime-price {
+  color: #d9d0e3;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.showtime-select-button {
+  min-height: 35px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(232, 73, 135, 0.35);
+  border-radius: 8px;
+  background: rgba(232, 73, 135, 0.1);
+  color: #f58bab;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.showtime-select-button:hover {
+  border-color: #e84987;
+  background: #e84987;
+  color: #fff;
+}
+
+/* =========================================
+   SELECTED SHOW
+========================================= */
+
+.showtime-card.selected {
+  border-color: rgba(232, 73, 135, 0.7);
+  background: rgba(232, 73, 135, 0.09);
+}
+
+.showtime-card.selected .showtime-time {
+  color: #ff8baa;
+}
+
+.showtime-card.selected .showtime-select-button {
+  background: #e84987;
+  border-color: #e84987;
+  color: #fff;
+}
+
+/* =========================================
+   LOADING / EMPTY / ERROR STATES
+========================================= */
+
+.showtimes-message {
+  min-height: 65px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #aaa3b5;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.showtimes-empty {
+  min-height: 90px;
+  border: 1px dashed rgba(232, 73, 135, 0.22);
+  background: rgba(232, 73, 135, 0.035);
+  color: #c0b5c5;
+}
+
+.showtimes-error {
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.055);
+  color: #fca5a5;
+}
+
+.showtimes-spinner {
+  flex-shrink: 0;
+  color: #ed628a;
+  animation: showtimes-spin 1s linear infinite;
+}
+
+@keyframes showtimes-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.showtimes-note {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8e879a;
+  font-size: 11px;
+}
+
+.showtimes-note svg {
+  flex-shrink: 0;
+  color: #e85b88;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+  .showtimes-date-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .showtimes-date-button {
+    min-height: 98px;
+  }
+
+  .showtimes-theatre-group {
+    padding: 12px;
+  }
+
+  .showtimes-theatre-group .showtime-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .showtimes-heading h3 {
+    font-size: 17px;
+  }
+
+  .showtimes-location {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .showtimes-date-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .showtimes-theatre-group .showtime-card {
+    padding: 11px 9px;
+  }
+
+  .showtime-booking {
+    gap: 7px;
+  }
+
+  .showtime-select-button {
+    padding: 0 9px;
+  }
+}

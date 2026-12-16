@@ -1,3 +1,4 @@
+
 package com.akash.cinebook.service;
 
 import com.akash.cinebook.config.JwtService;
@@ -56,7 +57,6 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
 
-        // Authenticate email and password
         Authentication authentication =
                 authenticationManager.authenticate(
                         new UsernamePasswordAuthenticationToken(
@@ -65,19 +65,18 @@ public class AuthService {
                         )
                 );
 
-        // Retrieve the authenticated database user
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() ->
                         new IllegalArgumentException("User not found")
                 );
 
-        // Generate JWT
         String token = jwtService.generateToken(user);
 
         return new AuthResponse(
                 token,
                 "Bearer",
                 user.getEmail(),
+                user.getName(),
                 user.getRole().name()
         );
     }

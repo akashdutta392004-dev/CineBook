@@ -77,6 +77,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/bookings/**").hasRole("CUSTOMER")
 
                         // Remaining APIs require authentication
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(

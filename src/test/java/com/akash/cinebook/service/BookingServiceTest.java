@@ -102,6 +102,11 @@ class BookingServiceTest {
         when(show.getTicketPrice()).thenReturn(new BigDecimal("250.00"));
         when(show.getMovie()).thenReturn(movie);
         when(movie.getTitle()).thenReturn("Interstellar");
+        Screen screen = mock(Screen.class);
+        Theatre theatre = mock(Theatre.class);
+
+        when(show.getScreen()).thenReturn(screen);
+        when(screen.getTheatre()).thenReturn(theatre);
 
         // Prepare two available seats
 
@@ -154,6 +159,9 @@ class BookingServiceTest {
         when(savedBooking.getId()).thenReturn(100L);
         when(savedBooking.getBookingTime()).thenReturn(bookingTime);
         when(savedBooking.getStatus()).thenReturn(BookingStatus.CONFIRMED);
+        when(savedBooking.getShow()).thenReturn(show);
+        when(savedBooking.getTotalAmount())
+                .thenReturn(new BigDecimal("500.00"));
 
         // Act: Execute actual BookingService method
 

@@ -1,4 +1,3 @@
-
 package com.akash.cinebook.controller;
 
 import com.akash.cinebook.dto.ScreenRequest;
@@ -41,5 +40,18 @@ public class ScreenController {
     public List<Screen> getScreensByTheatre(
             @PathVariable Long theatreId) {
         return screenService.getScreensByTheatre(theatreId);
+    }
+
+    @PutMapping("/{id}")
+    public Screen updateScreen(
+            @PathVariable Long id,
+            @Valid @RequestBody ScreenRequest request) {
+        return screenService.updateScreen(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteScreen(@PathVariable Long id) {
+        screenService.deleteScreen(id);
     }
 }

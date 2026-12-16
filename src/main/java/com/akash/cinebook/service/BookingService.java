@@ -48,19 +48,16 @@ public class BookingService {
 
     public void lockSeats(SeatLockRequest request, String userEmail) {
 
-        // Reject duplicate seat IDs
         if (request.showSeatIds().stream().distinct().count()
                 != request.showSeatIds().size()) {
             throw new IllegalArgumentException(
                     "Duplicate seat IDs are not allowed");
         }
 
-        // 1. Verify that the show exists
         Show show = showRepository.findById(request.showId())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Show not found"));
 
-        // 2. Verify all requested seats belong to this show
         List<ShowSeat> selectedSeats =
                 showSeatRepository.findAllByIdInAndShowId(
                         request.showSeatIds(), show.getId());
@@ -70,7 +67,6 @@ public class BookingService {
                     "One or more seats are invalid for this show");
         }
 
-        // 3. Check that seats are available in the database
         boolean unavailable = selectedSeats.stream()
                 .anyMatch(seat -> seat.getStatus() != SeatStatus.AVAILABLE);
 
@@ -79,13 +75,11 @@ public class BookingService {
                     "One or more selected seats are already booked");
         }
 
-        // 4. Build unique Redis keys
         List<String> keys = request.showSeatIds().stream()
                 .map(seatId ->
                         "cinebook:show:" + show.getId() + ":seat:" + seatId)
                 .toList();
 
-        // 5. Atomically acquire all temporary locks for 5 minutes
         boolean locked = redisService.lockMultipleSeats(
                 keys,
                 userEmail,
@@ -104,17 +98,14 @@ public class BookingService {
             String userEmail
     ) {
 
-        // 1. Find the authenticated customer
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("User not found"));
 
-        // 2. Find the requested show
         Show show = showRepository.findById(request.showId())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Show not found"));
 
-        // 3. Reject duplicate seat IDs
         List<Long> requestedIds = request.showSeatIds();
 
         if (requestedIds.size() != requestedIds.stream().distinct().count()) {
@@ -122,18 +113,15 @@ public class BookingService {
                     "Duplicate seat IDs are not allowed");
         }
 
-        // 4. Lock selected seats in the database
         List<ShowSeat> selectedSeats =
                 showSeatRepository.findAllByIdInAndShowIdForUpdate(
                         requestedIds, show.getId());
 
-        // 5. Verify all requested seats exist and belong to this show
         if (selectedSeats.size() != requestedIds.size()) {
             throw new IllegalArgumentException(
                     "One or more seats are invalid for this show");
         }
 
-        // 6. Verify that the authenticated customer owns every Redis lock
         for (ShowSeat seat : selectedSeats) {
 
             String redisKey = "cinebook:show:"
@@ -149,7 +137,6 @@ public class BookingService {
             }
         }
 
-        // 7. Prepare Redis keys for cleanup
         List<String> redisKeys = selectedSeats.stream()
                 .map(seat -> "cinebook:show:"
                         + show.getId()
@@ -157,7 +144,6 @@ public class BookingService {
                         + seat.getId())
                 .toList();
 
-        // 8. Release Redis locks after transaction completion
         TransactionSynchronizationManager.registerSynchronization(
                 new TransactionSynchronization() {
 
@@ -176,7 +162,6 @@ public class BookingService {
                 }
         );
 
-        // 9. Verify all seats are available in MySQL
         boolean unavailable = selectedSeats.stream()
                 .anyMatch(seat -> seat.getStatus() != SeatStatus.AVAILABLE);
 
@@ -185,11 +170,9 @@ public class BookingService {
                     "One or more selected seats are already booked");
         }
 
-        // 10. Calculate the total amount on the backend
         BigDecimal totalAmount = show.getTicketPrice()
                 .multiply(BigDecimal.valueOf(selectedSeats.size()));
 
-        // 11. Create the main booking
         Booking booking = new Booking();
         booking.setUser(user);
         booking.setShow(show);
@@ -198,7 +181,6 @@ public class BookingService {
 
         Booking savedBooking = bookingRepository.save(booking);
 
-        // 12. Create booking-seat records and mark seats as booked
         List<BookingSeat> bookingSeats = selectedSeats.stream()
                 .map(showSeat -> {
                     BookingSeat bookingSeat = new BookingSeat();
@@ -214,20 +196,11 @@ public class BookingService {
         bookingSeatRepository.saveAll(bookingSeats);
         showSeatRepository.saveAll(selectedSeats);
 
-        // 13. Prepare the response
         List<String> seatNumbers = selectedSeats.stream()
                 .map(seat -> seat.getSeat().getSeatNumber())
                 .toList();
 
-        return new BookingResponse(
-                savedBooking.getId(),
-                show.getId(),
-                show.getMovie().getTitle(),
-                seatNumbers,
-                totalAmount,
-                savedBooking.getStatus(),
-                savedBooking.getBookingTime()
-        );
+        return buildBookingResponse(savedBooking, seatNumbers);
     }
 
     @Transactional(readOnly = true)
@@ -247,17 +220,43 @@ public class BookingService {
                                     .getSeatNumber())
                             .toList();
 
-                    return new BookingResponse(
-                            booking.getId(),
-                            booking.getShow().getId(),
-                            booking.getShow().getMovie().getTitle(),
-                            seatNumbers,
-                            booking.getTotalAmount(),
-                            booking.getStatus(),
-                            booking.getBookingTime()
-                    );
+                    return buildBookingResponse(booking, seatNumbers);
                 })
                 .toList();
+    }
+
+    private BookingResponse buildBookingResponse(
+            Booking booking,
+            List<String> seatNumbers
+    ) {
+
+        Show show = booking.getShow();
+        Movie movie = show.getMovie();
+        Screen screen = show.getScreen();
+        Theatre theatre = screen.getTheatre();
+
+        return new BookingResponse(
+                booking.getId(),
+                show.getId(),
+
+                movie.getTitle(),
+                movie.getPosterUrl(),
+                movie.getLanguage(),
+                movie.getDurationMinutes(),
+
+                show.getStartTime(),
+                show.getEndTime(),
+
+                theatre.getName(),
+                theatre.getCity(),
+                theatre.getAddress(),
+                screen.getName(),
+
+                seatNumbers,
+                booking.getTotalAmount(),
+                booking.getStatus(),
+                booking.getBookingTime()
+        );
     }
 
     @Transactional
@@ -266,33 +265,27 @@ public class BookingService {
             String userEmail
     ) {
 
-        // 1. Find the booking
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Booking not found"));
 
-        // 2. Verify ownership
         if (!booking.getUser().getEmail().equals(userEmail)) {
             throw new IllegalArgumentException(
                     "You are not authorized to cancel this booking");
         }
 
-        // 3. Prevent repeated cancellation
         if (booking.getStatus() == BookingStatus.CANCELLED) {
             throw new IllegalArgumentException(
                     "Booking is already cancelled");
         }
 
-        // 4. Retrieve all seats associated with this booking
         List<BookingSeat> bookingSeats =
                 bookingSeatRepository.findByBookingIdWithShowSeat(bookingId);
 
-        // 5. Release the seats
         for (BookingSeat bookingSeat : bookingSeats) {
             bookingSeat.getShowSeat().setStatus(SeatStatus.AVAILABLE);
         }
 
-        // 6. Update booking status
         booking.setStatus(BookingStatus.CANCELLED);
 
         return new CancelBookingResponse(

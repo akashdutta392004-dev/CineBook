@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 
 public interface ShowRepository extends JpaRepository<Show, Long> {
 
+    boolean existsByScreenId(Long screenId);
+
     boolean existsByScreenIdAndStartTimeLessThanAndEndTimeGreaterThan(
             Long screenId,
             LocalDateTime newEndTime,

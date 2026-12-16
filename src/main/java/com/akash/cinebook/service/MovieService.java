@@ -4,8 +4,9 @@ package com.akash.cinebook.service;
 import com.akash.cinebook.dto.MovieRequest;
 import com.akash.cinebook.entity.Movie;
 import com.akash.cinebook.repository.MovieRepository;
-import org.springframework.stereotype.Service;
 import com.akash.cinebook.exception.ResourceNotFoundException;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -27,6 +28,13 @@ public class MovieService {
         movie.setDurationMinutes(request.durationMinutes());
         movie.setLanguage(request.language());
         movie.setReleaseDate(request.releaseDate());
+
+        movie.setPosterUrl(request.posterUrl());
+        movie.setBackdropUrl(request.backdropUrl());
+        movie.setRating(request.rating());
+        movie.setFeatured(
+                request.featured() != null ? request.featured() : false
+        );
 
         return movieRepository.save(movie);
     }
@@ -55,6 +63,13 @@ public class MovieService {
         movie.setDurationMinutes(request.durationMinutes());
         movie.setLanguage(request.language());
         movie.setReleaseDate(request.releaseDate());
+
+        movie.setPosterUrl(request.posterUrl());
+        movie.setBackdropUrl(request.backdropUrl());
+        movie.setRating(request.rating());
+        movie.setFeatured(
+                request.featured() != null ? request.featured() : false
+        );
 
         return movieRepository.save(movie);
     }
