@@ -1,7 +1,7 @@
 
 .auth-backdrop {
   position: fixed;
-  z-index: 120;
+  z-index: 300;
   inset: 0;
   padding: 20px;
   display: grid;
