@@ -785,8 +785,8 @@ function App() {
         </a>
 
         <div className="footer-bottom">
-          <span>© 2026 CineBook. All rights reserved.</span>
-          <span>Every story deserves a big screen.</span>
+          <span>© 2026 CineBook-Dev Akash . All rights reserved.</span>
+          <span>Designed &amp; Developed by Akash Dutta</span>
         </div>
       </footer>
 

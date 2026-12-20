@@ -1528,3 +1528,11 @@
     right: 15px;
   }
 }
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+}
