@@ -1,4 +1,6 @@
+
 name: cinebook-prod
+
 services:
   mysql:
     image: mysql:8.0
@@ -45,6 +47,12 @@ services:
       SPRING_JPA_SHOW_SQL: "false"
 
       JWT_SECRET: ${JWT_SECRET}
+
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:?MAIL_USERNAME must be set}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:?MAIL_PASSWORD must be set}
+
     depends_on:
       mysql:
         condition: service_healthy

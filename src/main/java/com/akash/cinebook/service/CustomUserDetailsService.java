@@ -1,3 +1,4 @@
+
 package com.akash.cinebook.service;
 
 import com.akash.cinebook.entity.User;
@@ -32,6 +33,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
                 .roles(user.getRole().name())
+                .disabled(!user.isEmailVerified())
                 .build();
     }
 }

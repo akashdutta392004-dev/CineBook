@@ -1,3 +1,4 @@
+
 package com.akash.cinebook.entity;
 
 import com.akash.cinebook.enums.UserRole;
@@ -31,6 +32,13 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role;
+
+    @Column(
+            name = "email_verified",
+            nullable = false,
+            columnDefinition = "TINYINT(1) DEFAULT 1"
+    )
+    private boolean emailVerified = true;
 
     public Long getId() {
         return id;
@@ -70,5 +78,13 @@ public class User {
 
     public void setRole(UserRole role) {
         this.role = role;
+    }
+
+    public boolean isEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(boolean emailVerified) {
+        this.emailVerified = emailVerified;
     }
 }
