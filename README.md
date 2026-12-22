@@ -1,17 +1,23 @@
 # 🎬 CineBook — Movie Ticket Booking Platform
 
-A full-stack movie ticket booking application built with **Java, Spring Boot, React, TypeScript, MySQL, and Redis**.
+A full-stack movie ticket booking application built with **Java 25, Spring Boot, React, TypeScript, MySQL, and Redis**.
 
-CineBook allows customers to explore movies, browse showtimes, select seats, and manage their bookings. It also provides an administrative dashboard for managing movies, theatres, screens, shows, and bookings.
+CineBook allows customers to explore movies, browse showtimes, select seats, book tickets, and manage their bookings. It also provides an administrative dashboard for managing movies, theatres, screens, shows, and bookings.
 
-The project focuses on backend engineering concepts such as REST API design, JWT authentication, role-based authorization, database transactions, concurrent seat booking, and Redis-based temporary seat locking.
+The application is deployed using **AWS EC2 and Vercel**, with Docker Compose managing the backend infrastructure.
+
+**Live Demo:** https://cinebook-portfolio.vercel.app  
+**Backend Health:** http://16.4.79.218/api/v1/health  
+**GitHub Repository:** https://github.com/akashdutta392004-dev/CineBook
 
 ---
 
 ## ✨ Features
 
 ### 👤 Customer
+
 - User registration and login.
+- Email OTP verification during registration.
 - JWT-based authentication.
 - Browse available movies.
 - View movie details and showtimes.
@@ -23,6 +29,7 @@ The project focuses on backend engineering concepts such as REST API design, JWT
 - Cancel confirmed bookings.
 
 ### 🛠️ Admin Dashboard
+
 - Dashboard with booking statistics.
 - Movie management (CRUD).
 - Theatre management.
@@ -32,8 +39,10 @@ The project focuses on backend engineering concepts such as REST API design, JWT
 - Role-based access control.
 
 ### ⚡ Backend Engineering
+
 - RESTful API architecture.
 - Spring Security with JWT authentication.
+- Email OTP verification using Gmail SMTP.
 - BCrypt password hashing.
 - Role-based authorization (CUSTOMER / ADMIN).
 - Spring Data JPA and Hibernate.
@@ -41,6 +50,7 @@ The project focuses on backend engineering concepts such as REST API design, JWT
 - Redis-based temporary seat locking with TTL.
 - Lua script for ownership-safe lock release.
 - Pessimistic database locking to prevent conflicting bookings.
+- Transactional booking operations.
 - Request validation and exception handling.
 - Unit tests for booking service logic.
 
@@ -54,21 +64,24 @@ The project focuses on backend engineering concepts such as REST API design, JWT
 | Styling | CSS |
 | Backend | Java 25, Spring Boot |
 | Security | Spring Security, JWT, BCrypt |
+| Email Verification | JavaMailSender, Gmail SMTP, OTP |
 | Database | MySQL 8 |
 | ORM | Spring Data JPA, Hibernate |
 | Caching & Locking | Redis |
 | Build Tool | Maven |
 | Containerization | Docker, Docker Compose |
 | Testing | JUnit, Mockito, H2 |
+| Cloud Deployment | AWS EC2, Vercel |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Application Architecture
+
+CineBook follows a layered backend architecture. The React frontend communicates with Spring Boot through REST APIs. Spring Security handles authentication and authorization, while business services coordinate booking operations and database interactions.
 
 ```mermaid
 flowchart TD
     A["React Frontend<br/>TypeScript + Vite"]
-
     A -->|"REST API Requests"| B
 
     subgraph Backend["Spring Boot Backend"]
@@ -88,6 +101,7 @@ flowchart TD
     F --> H[("Redis<br/>Temporary Seat Locks")]
 ```
 
+---
 
 ## 🔒 Seat Booking & Concurrency Handling
 
@@ -105,11 +119,64 @@ This combination helps prevent conflicting bookings and maintains seat availabil
 
 ---
 
-## 🐳 Docker Setup
+## 📧 Email OTP Verification
 
-CineBook uses Docker Compose to run the frontend, backend, MySQL, and Redis services.
+CineBook implements email verification during customer registration.
+
+- Generates a six-digit OTP using Java's `SecureRandom`.
+- Sends the OTP through Gmail SMTP.
+- Stores a hashed OTP in Redis with a 5-minute expiration.
+- Implements a 60-second resend cooldown.
+- Limits incorrect verification attempts.
+- Activates the customer account after successful verification.
+
+Existing accounts are preserved as verified to maintain compatibility.
+
+---
+
+## ☁️ Deployment Architecture
+
+CineBook is deployed using a combination of AWS and Vercel.
+
+- **Frontend:** Hosted on Vercel.
+- **Backend:** Spring Boot application running on AWS EC2.
+- **Database:** MySQL running in Docker on EC2.
+- **Caching and locking:** Redis running in Docker on EC2.
+- **Container orchestration:** Docker Compose.
+
+```mermaid
+flowchart TD
+    U["Users"] --> V["React Frontend<br/>Vercel"]
+    V -->|"HTTP REST API"| E
+
+    subgraph AWS["AWS EC2 - Ubuntu"]
+        E["Spring Boot Backend"]
+        E --> M[("MySQL 8")]
+        E --> R[("Redis")]
+    end
+
+    E --> S["Gmail SMTP<br/>Email OTP"]
+```
+
+### Live Application
+
+| Component | URL / Platform |
+|---|---|
+| Frontend | https://cinebook-portfolio.vercel.app |
+| Backend Health Check | http://16.4.79.218/api/v1/health |
+| Frontend Hosting | Vercel |
+| Backend Hosting | AWS EC2 |
+| Database | MySQL on EC2 |
+| Redis | Redis on EC2 |
+
+---
+
+## 🐳 Local Docker Setup
+
+CineBook can also be run locally using Docker Compose.
 
 ### Prerequisites
+
 - Docker Desktop
 - Git
 
@@ -125,16 +192,18 @@ cd CineBook
 Create a `.env` file in the project root using `.env.example` as a template.
 
 **Windows PowerShell:**
+
 ```powershell
 Copy-Item .env.example .env
 ```
 
 **Linux / macOS:**
+
 ```bash
 cp .env.example .env
 ```
 
-Update the placeholder values with your own database credentials and a strong JWT secret.
+Update the placeholder values with your own database credentials, JWT secret, and required SMTP configuration.
 
 **Security:** Never commit your actual `.env` file. It is excluded through `.gitignore`.
 
@@ -171,13 +240,15 @@ This preserves the named MySQL data volume.
 
 ## 🧪 Running Backend Tests
 
-Run the backend test suite using Maven:
+Run the backend test suite using Maven.
+
+**Linux / macOS:**
 
 ```bash
 ./mvnw test
 ```
 
-On Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\mvnw.cmd test
@@ -233,6 +304,7 @@ Through this project, I explored and implemented:
 
 - Designing REST APIs using Spring Boot.
 - Implementing stateless authentication with JWT.
+- Email OTP verification and account activation.
 - Securing endpoints using role-based authorization.
 - Designing relational entities and relationships with JPA.
 - Managing database transactions.
@@ -240,18 +312,19 @@ Through this project, I explored and implemented:
 - Implementing Redis-based distributed locking concepts.
 - Integrating React with a Spring Boot backend.
 - Containerizing a multi-service application using Docker Compose.
+- Deploying a full-stack application using AWS EC2 and Vercel.
 - Writing unit tests for backend business logic.
 
 ---
 
 ## 🚀 Future Improvements
 
-- Production deployment and cloud hosting.
 - Payment gateway integration.
-- Email booking confirmations.
-- Automated booking expiry and seat-lock cleanup.
-- CI/CD pipeline.
+- Booking confirmation email notifications.
+- HTTPS and custom domain configuration.
+- Automated CI/CD pipeline.
 - Enhanced monitoring and logging.
+- Additional API rate limiting and security hardening.
 
 ---
 
@@ -262,7 +335,9 @@ Through this project, I explored and implemented:
 BCA Student | Java Full-Stack Developer
 
 - GitHub: [@akashdutta392004-dev](https://github.com/akashdutta392004-dev)
+- Project Repository: [CineBook](https://github.com/akashdutta392004-dev/CineBook)
+- Live Application: [CineBook](https://cinebook-portfolio.vercel.app)
 
 ---
 
-*Built as a full-stack learning and portfolio project to explore real-world movie ticket booking workflows and backend engineering concepts.*
+*Built as a full-stack learning and portfolio project to explore real-world movie ticket booking workflows, backend engineering concepts, concurrency handling, and cloud deployment.*
